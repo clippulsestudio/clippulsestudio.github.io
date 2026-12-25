@@ -3,507 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ClipPulse Studio is a short-form video publishing studio for independent creators. Connect TikTok, review your post settings and publish or save drafts.">
+<meta name="description" content="ClipPulse Studio is a public website for independent creators to plan, caption and prepare short-form videos, and to publish or save TikTok drafts with the creator's confirmation.">
 <title>ClipPulse Studio — Short-form video publishing studio for independent creators</title>
-<style>
-  :root { --bg:#0f0f12; --card:#18181d; --line:#2a2a32; --text:#f1f1f3; --muted:#a0a0aa; --accent:#fe2c55; --cyan:#25f4ee; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-         background: var(--bg); color: var(--text); line-height: 1.5; }
-  header.top { display:flex; align-items:center; justify-content:space-between; padding: 16px 28px; border-bottom:1px solid var(--line); }
-  .brand { font-weight: 700; font-size: 1.15rem; }
-  .brand { display:flex; align-items:center; gap:10px; }
-  .brand svg { flex:none; }
-  .brand span { color: var(--cyan); }
-  .topnav a { color: var(--muted); text-decoration:none; margin-left:18px; font-size:.92rem; }
-  .topnav a:hover { color: var(--text); }
-  .hero { padding: 34px 8px 30px; text-align:center; }
-  .hero .eyebrow { display:inline-block; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:#e6c068; border:1px solid #3a3322; border-radius:999px; padding:3px 12px; margin-bottom:14px; }
-  .hero h1 { font-size: 2.2rem; margin: 0 0 10px; }
-  .hero h1 span { color: var(--cyan); }
-  .hero p.tag { font-size:1.15rem; color:#e6c068; margin:0 0 12px; font-weight:600; }
-  .hero p.sub { color: var(--muted); max-width: 720px; margin: 0 auto; }
-  .features { display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; margin: 26px 0 8px; text-align:left; }
-  @media (max-width: 860px) { .features { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { .features { grid-template-columns: 1fr; } .hero h1 { font-size:1.7rem; } }
-  .feature { background: var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
-  .feature b { display:block; margin-bottom:6px; }
-  .feature span { color: var(--muted); font-size:.9rem; }
-  .feature i { font-style:normal; color: var(--cyan); font-weight:700; margin-right:6px; }
-  .studio-title { margin: 34px 0 14px; }
-  .brand small { color: var(--muted); font-weight: 400; margin-left: 8px; }
-  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 40px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 20px; }
-  h1 { font-size: 1.5rem; margin: 0 0 6px; }
-  h2 { font-size: 1.1rem; margin: 0 0 14px; }
-  p.lead { color: var(--muted); margin: 0 0 18px; }
-  .btn { display:inline-flex; align-items:center; gap:10px; border:0; border-radius: 8px; padding: 11px 18px; font-size: 1rem;
-         font-weight: 600; cursor: pointer; text-decoration: none; }
-  .btn-tiktok { background:#fff; color:#000; }
-  .btn-primary { background: var(--accent); color:#fff; }
-  .btn[disabled] { opacity:.45; cursor:not-allowed; }
-  .btn-ghost { background: transparent; color: var(--muted); border:1px solid var(--line); }
-  .creator { display:flex; align-items:center; gap:16px; }
-  .creator img { width:64px; height:64px; border-radius:50%; background:#333; object-fit:cover; }
-  .creator .name { font-weight:700; font-size:1.1rem; }
-  .creator .handle { color: var(--muted); }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
-  .chip { font-size:.8rem; border:1px solid var(--line); border-radius:999px; padding:2px 10px; color: var(--muted); }
-  .grid { display:grid; grid-template-columns: 300px 1fr; gap: 24px; }
-  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
-  .preview { width:100%; aspect-ratio: 9/16; background:#000; border-radius: 10px; border:1px dashed var(--line); object-fit: contain; }
-  .preview-empty { display:flex; align-items:center; justify-content:center; color: var(--muted); text-align:center; padding: 12px; }
-  label.lbl { display:block; font-weight:600; margin: 14px 0 6px; }
-  input[type=text], textarea, select { width:100%; background:#101014; color:var(--text); border:1px solid var(--line);
-         border-radius:8px; padding:10px 12px; font: inherit; }
-  textarea { min-height: 90px; resize: vertical; }
-  .count { text-align:right; color: var(--muted); font-size:.8rem; }
-  .radios label, .checks label { display:inline-flex; align-items:center; gap:6px; margin-right: 18px; cursor:pointer; }
-  .checks label.disabled { color:#666; cursor:not-allowed; }
-  .row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .switch { position:relative; width:44px; height:24px; flex:none; }
-  .switch input { opacity:0; width:0; height:0; }
-  .slider { position:absolute; inset:0; background:#3a3a44; border-radius:24px; transition:.2s; cursor:pointer; }
-  .slider:before { content:""; position:absolute; height:18px; width:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s; }
-  .switch input:checked + .slider { background: var(--cyan); }
-  .switch input:checked + .slider:before { transform: translateX(20px); }
-  .sub { border-left: 2px solid var(--line); padding-left: 14px; margin-top: 10px; }
-  .hint { color: var(--muted); font-size: .85rem; margin-top: 4px; }
-  .notice { border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: .9rem; }
-  .notice.info { background:#12232a; color:#bfeff0; }
-  .notice.warn { background:#2e2410; color:#f5d48a; }
-  .notice.err { background:#33141b; color:#ffb3c1; }
-  .notice.ok { background:#10301f; color:#9ff0bd; }
-  .declaration { margin: 18px 0 12px; color: var(--muted); font-size: .92rem; }
-  .declaration a { color: var(--cyan); }
-  .hidden { display:none !important; }
-  select option:disabled { color:#666; }
-  footer { border-top:1px solid var(--line); padding: 20px 28px; color: var(--muted); font-size: .9rem;
-           display:flex; flex-wrap:wrap; gap: 18px; justify-content:space-between; }
-  footer a { color: var(--text); margin-right: 16px; }
-  code { background:#101014; padding: 1px 5px; border-radius: 4px; }
-  .status-line { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88rem; }
-</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
-<header class="top">
-  <div class="brand"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16161c" stroke="#2a2a32"/><path d="M6 34h10l4-12 6 22 5-16 4 6h23" fill="none" stroke="#e6c068" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 22l12 10-12 10z" fill="#25f4ee"/></svg>Clip<span>Pulse</span> Studio<small>for independent creators</small></div>
-  <div style="display:flex;align-items:center">
-    <nav class="topnav" aria-label="Site"><a href="#studio">Studio</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-    <div id="topUser" class="hint" style="margin-left:18px"></div>
-  </div>
-</header>
-
-<main>
-  <!-- Public product hero -->
-  <section class="hero" id="about">
-    <div class="eyebrow">Open to every creator</div>
-    <h1><span>ClipPulse</span> Studio</h1>
-    <p class="tag">Short-form video publishing studio for independent creators</p>
-    <p class="sub">ClipPulse Studio is a public web app that helps independent creators publish their short-form videos to TikTok with full control.
-      Any creator can connect their own TikTok account securely with TikTok Login Kit, review the video and configure its caption, privacy level,
-      comments, Duet and Stitch, give explicit consent, and then publish it directly to TikTok or send it to their TikTok drafts to finish in the app.
-      Nothing is posted without the creator's review and confirmation.</p>
-    <div class="features">
-      <div class="feature"><b><i>1</i>Connect TikTok</b><span>Sign in with TikTok (Login Kit) and authorize ClipPulse Studio to post on your behalf. Your profile is shown only after you connect.</span></div>
-      <div class="feature"><b><i>2</i>Review &amp; configure</b><span>Preview your video and set the caption, who can view it, and whether comments, Duets and Stitches are allowed.</span></div>
-      <div class="feature"><b><i>3</i>Publish direct</b><span>Post straight to your TikTok profile with the Direct Post API, after you explicitly confirm the post.</span></div>
-      <div class="feature"><b><i>4</i>Send to drafts</b><span>Or send the video to your TikTok inbox as a draft and finish editing and posting it in the TikTok app.</span></div>
-    </div>
-  </section>
-
-  <h2 class="studio-title" id="studio">Publishing studio</h2>
-  <div id="banner"></div>
-
-  <!-- Login -->
-  <section id="loginCard" class="card">
-    <h1>Share your videos to TikTok</h1>
-    <p class="lead">Connect your TikTok account to upload a video, choose its caption, privacy and interaction settings,
-      and publish it or send it to your TikTok drafts.</p>
-    <a id="loginBtn" class="btn btn-tiktok" href="#">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .53.04.77.12V9.77a5.76 5.76 0 0 0-.77-.05 5.68 5.68 0 1 0 5.68 5.68V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.24-1.48z"/></svg>
-      Continue with TikTok
-    </a>
-    <p class="hint">You will be redirected to TikTok to authorize access (Login Kit). Scopes requested:
-      <code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code>.</p>
-  </section>
-
-  <!-- Creator -->
-  <section id="creatorCard" class="card hidden">
-    <h2>Posting to</h2>
-    <div class="creator">
-      <img id="avatar" alt="Creator avatar">
-      <div>
-        <div class="name" id="displayName"></div>
-        <div class="handle" id="username"></div>
-        <div class="chips" id="creatorChips"></div>
-      </div>
-      <div style="margin-left:auto"><button class="btn btn-ghost" id="refreshBtn" type="button">Refresh creator info</button></div>
-    </div>
-    <div id="creatorWarn"></div>
-  </section>
-
-  <!-- Post form -->
-  <section id="postCard" class="card hidden">
-    <h2>Create a post</h2>
-    <div class="grid">
-      <div>
-        <label class="lbl" for="videoFile">Video (.mp4)</label>
-        <input type="file" id="videoFile" accept="video/mp4,.mp4">
-        <div class="hint" id="fileInfo"></div>
-        <div style="margin-top:12px">
-          <video id="preview" class="preview hidden" controls playsinline muted></video>
-          <div id="previewEmpty" class="preview preview-empty">Select an .mp4 file to preview it here</div>
-        </div>
-      </div>
-
-      <div>
-        <label class="lbl" for="caption">Title / Caption</label>
-        <textarea id="caption" maxlength="2200" placeholder="Write a caption for your video"></textarea>
-        <div class="count"><span id="capCount">0</span>/2200</div>
-
-        <label class="lbl">Posting mode</label>
-        <div class="radios">
-          <label><input type="radio" name="mode" value="direct" checked> Direct Post (<code>video.publish</code>)</label>
-          <label><input type="radio" name="mode" value="inbox"> Upload as Draft to Inbox (<code>video.upload</code>)</label>
-        </div>
-
-        <div id="directOptions">
-          <label class="lbl" for="privacy">Who can view this video</label>
-          <select id="privacy">
-            <option value="" selected>-- Select privacy level --</option>
-          </select>
-          <div class="hint" id="privacyHint"></div>
-
-          <label class="lbl">Allow users to:</label>
-          <div class="checks">
-            <label id="lblComment"><input type="checkbox" id="allowComment"> Comment</label>
-            <label id="lblDuet"><input type="checkbox" id="allowDuet"> Duet</label>
-            <label id="lblStitch"><input type="checkbox" id="allowStitch"> Stitch</label>
-          </div>
-
-          <label class="lbl row" for="disclose">
-            <span>Disclose video content<br><span class="hint">Turn on to disclose that this video promotes goods or services in exchange for something of value.</span></span>
-            <span class="switch"><input type="checkbox" id="disclose"><span class="slider"></span></span>
-          </label>
-          <div id="discloseBox" class="sub hidden">
-            <div class="checks" style="display:flex; flex-direction:column; gap:8px">
-              <label><input type="checkbox" id="yourBrand"> <span><strong>Your brand</strong> — You are promoting yourself or your own business.</span></label>
-              <label id="lblBranded"><input type="checkbox" id="brandedContent"> <span><strong>Branded content</strong> — You are promoting another brand or a third party.</span></label>
-            </div>
-            <div id="labelPrompt" class="notice info hidden"></div>
-          </div>
-        </div>
-
-        <div id="inboxNote" class="notice info hidden">The video will be sent to your TikTok inbox as a draft. You finish editing and post it from the TikTok app.</div>
-
-        <p class="declaration" id="declaration"></p>
-        <div id="formWarn"></div>
-        <button id="publishBtn" class="btn btn-primary" type="button" disabled>Publish to TikTok</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Status -->
-  <section id="statusCard" class="card hidden">
-    <h2>Publishing status</h2>
-    <div class="status-line" id="statusText"></div>
-    <div id="statusNote"></div>
-  </section>
-</main>
-
-<footer>
-  <div>© 2026 ClipPulse Studio — short-form video publishing studio for independent creators. Not affiliated with TikTok.</div>
-  <nav>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
-    <a href="mailto:alejandro-guzman-h123-cnz9p1@mail.grokbot.com">Support: alejandro-guzman-h123-cnz9p1@mail.grokbot.com</a>
-  </nav>
-</footer>
-
 <script>
 (function () {
-  "use strict";
-  // Backend base URL: ?bridge=https://... (e.g. temporary HTTPS tunnel) > sessionStorage > local bridge
-  var BRIDGE = (function () {
-    var fallback = "http://127.0.0.1:8787";
-    try {
-      var params = new URLSearchParams(window.location.search);
-      var fromUrl = params.get("bridge");
-      if (fromUrl && fromUrl.indexOf("https://") === 0) {
-        fromUrl = fromUrl.replace(/\/+$/, "");
-        try { sessionStorage.setItem("tiktok_bridge", fromUrl); } catch (e) {}
-        params.delete("bridge");
-        var qs = params.toString();
-        if (window.history && history.replaceState) {
-          history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
-        }
-        return fromUrl;
-      }
-      var saved = null;
-      try { saved = sessionStorage.getItem("tiktok_bridge"); } catch (e) {}
-      if (saved && saved.indexOf("https://") === 0) return saved.replace(/\/+$/, "");
-    } catch (e) {}
-    return fallback;
-  })();
-  var AUTH_URL = "https://www.tiktok.com/v2/auth/authorize/?client_key=sbawkaqoqikrvlo6p3&scope=user.info.basic,video.upload,video.publish&response_type=code&redirect_uri=https%3A%2F%2Fclippulsestudio.github.io%2F&state=demo_audit_1";
-  var PRIVACY_LABELS = {
-    PUBLIC_TO_EVERYONE: "Everyone",
-    MUTUAL_FOLLOW_FRIENDS: "Friends (mutual followers)",
-    FOLLOWER_OF_CREATOR: "Followers",
-    SELF_ONLY: "Only me"
-  };
-  var MUSIC_URL = "https://www.tiktok.com/legal/page/global/music-usage-confirmation/en";
-  var BRANDED_URL = "https://www.tiktok.com/legal/page/global/bc-policy/en";
-
-  var state = { connected: false, creator: null, user: null, file: null, duration: null, posting: false };
-  var $ = function (id) { return document.getElementById(id); };
-
-  $("loginBtn").href = AUTH_URL;
-
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function notice(el, kind, html) { el.innerHTML = html ? '<div class="notice ' + kind + '">' + html + '</div>' : ""; }
-
-  function api(path, opts) {
-    opts = opts || {};
-    return fetch(BRIDGE + path, opts).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { j._http = r.status; return j; });
-    });
-  }
-
-  function bridgeDown(err) {
-    notice($("banner"), "err", "The ClipPulse Studio publishing service is not reachable right now. Please try again later. " + esc(err && err.message || ""));
-  }
-
-  function showConnected(data) {
-    state.connected = true;
-    state.user = data.user || {};
-    state.creator = data.creator || {};
-    $("loginCard").classList.add("hidden");
-    $("creatorCard").classList.remove("hidden");
-    $("postCard").classList.remove("hidden");
-    var c = state.creator, u = state.user;
-    var name = c.creator_nickname || u.display_name || "";
-    var uname = c.creator_username || u.username || "";
-    $("displayName").textContent = name;
-    $("username").textContent = uname ? "@" + uname : "";
-    $("topUser").textContent = "Connected as " + (uname ? "@" + uname : name);
-    var av = c.creator_avatar_url || u.avatar_url;
-    if (av) $("avatar").src = av;
-    var chips = [];
-    if (c.max_video_post_duration_sec) chips.push("Max video length: " + c.max_video_post_duration_sec + " s");
-    if (Array.isArray(c.privacy_level_options)) chips.push("Privacy options: " + c.privacy_level_options.join(", "));
-    if (data.scopes) chips.push("Scopes: " + data.scopes);
-    $("creatorChips").innerHTML = chips.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join("");
-    if (c.can_post === false) {
-      notice($("creatorWarn"), "warn", "This creator cannot make more posts right now. Please try again later.");
-    } else { notice($("creatorWarn"), "", ""); }
-    buildPrivacy();
-    applyInteractionLocks();
-    validate();
-  }
-
-  function buildPrivacy() {
-    var sel = $("privacy"), prev = sel.value;
-    var opts = (state.creator && state.creator.privacy_level_options) || [];
-    sel.innerHTML = '<option value="">-- Select privacy level --</option>';
-    opts.forEach(function (o) {
-      var op = document.createElement("option");
-      op.value = o; op.textContent = PRIVACY_LABELS[o] || o;
-      sel.appendChild(op);
-    });
-    sel.value = opts.indexOf(prev) >= 0 ? prev : "";
-    updatePrivacyLocks();
-  }
-
-  function applyInteractionLocks() {
-    var c = state.creator || {};
-    [["allowComment", "lblComment", c.comment_disabled], ["allowDuet", "lblDuet", c.duet_disabled], ["allowStitch", "lblStitch", c.stitch_disabled]].forEach(function (t) {
-      var cb = $(t[0]);
-      if (t[2]) { cb.checked = false; cb.disabled = true; $(t[1]).classList.add("disabled"); $(t[1]).title = "Disabled in your TikTok settings"; }
-      else { cb.disabled = false; $(t[1]).classList.remove("disabled"); }
-    });
-  }
-
-  function mode() { return document.querySelector('input[name=mode]:checked').value; }
-
-  function updatePrivacyLocks() {
-    var sel = $("privacy");
-    var branded = $("disclose").checked && $("brandedContent").checked;
-    Array.prototype.forEach.call(sel.options, function (op) {
-      if (op.value === "SELF_ONLY") {
-        op.disabled = branded;
-        op.textContent = (PRIVACY_LABELS.SELF_ONLY) + (branded ? " (Branded content visibility cannot be set to private)" : "");
-      }
-    });
-    if (branded && sel.value === "SELF_ONLY") sel.value = "";
-    sel.title = branded ? "Branded content visibility cannot be set to private." : "";
-    var bc = $("brandedContent");
-    var priv = sel.value === "SELF_ONLY";
-    bc.disabled = priv;
-    $("lblBranded").classList.toggle("disabled", priv);
-    $("lblBranded").title = priv ? "Branded content visibility can't be private." : "";
-    if (priv && bc.checked) bc.checked = false;
-  }
-
-  function updateDisclosure() {
-    var on = $("disclose").checked;
-    $("discloseBox").classList.toggle("hidden", !on);
-    var yb = $("yourBrand").checked, bc = $("brandedContent").checked;
-    var p = $("labelPrompt");
-    if (on && (yb || bc)) {
-      p.classList.remove("hidden");
-      p.textContent = bc ? "Your photo/video will be labeled as 'Paid partnership'" : "Your photo/video will be labeled as 'Promotional content'";
-    } else { p.classList.add("hidden"); }
-    updatePrivacyLocks();
-    var d = $("declaration");
-    var music = '<a href="' + MUSIC_URL + '" target="_blank" rel="noopener">Music Usage Confirmation</a>';
-    var branded = '<a href="' + BRANDED_URL + '" target="_blank" rel="noopener">Branded Content Policy</a>';
-    d.innerHTML = (on && bc) ? "By posting, you agree to TikTok's " + branded + " and " + music
-                             : "By posting, you agree to TikTok's " + music;
-  }
-
-  function validate() {
-    var problems = [];
-    var m = mode();
-    if (!state.file) problems.push("Select an .mp4 video.");
-    if (state.creator && state.creator.can_post === false) problems.push("Creator cannot post right now.");
-    var maxd = state.creator && state.creator.max_video_post_duration_sec;
-    if (m === "direct" && maxd && state.duration && state.duration > maxd) problems.push("Video is " + Math.round(state.duration) + " s, longer than the allowed " + maxd + " s.");
-    if (m === "direct") {
-      if (!$("privacy").value) problems.push("Select a privacy level.");
-      if ($("disclose").checked && !$("yourBrand").checked && !$("brandedContent").checked) problems.push("You need to indicate if your content promotes yourself, a third party, or both.");
-    }
-    if (state.posting) problems.push("");
-    $("publishBtn").disabled = problems.length > 0;
-    $("publishBtn").textContent = m === "direct" ? "Publish Direct" : "Send to Drafts";
-    $("publishBtn").title = problems.filter(Boolean).join(" ");
-    return problems.filter(Boolean);
-  }
-
-  function updateMode() {
-    var direct = mode() === "direct";
-    $("directOptions").classList.toggle("hidden", !direct);
-    $("inboxNote").classList.toggle("hidden", direct);
-    validate();
-  }
-
-  // Events
-  $("caption").addEventListener("input", function () { $("capCount").textContent = this.value.length; });
-  Array.prototype.forEach.call(document.querySelectorAll('input[name=mode]'), function (r) { r.addEventListener("change", updateMode); });
-  ["privacy", "disclose", "yourBrand", "brandedContent"].forEach(function (id) {
-    $(id).addEventListener("change", function () { updateDisclosure(); validate(); });
-  });
-  $("videoFile").addEventListener("change", function () {
-    var f = this.files && this.files[0];
-    state.file = null; state.duration = null;
-    if (!f) { validate(); return; }
-    if (!/\.mp4$/i.test(f.name) && f.type !== "video/mp4") {
-      notice($("formWarn"), "err", "Please choose an .mp4 file."); this.value = ""; validate(); return;
-    }
-    notice($("formWarn"), "", "");
-    state.file = f;
-    var v = $("preview");
-    if (v.src) URL.revokeObjectURL(v.src);
-    v.src = URL.createObjectURL(f);
-    v.classList.remove("hidden"); $("previewEmpty").classList.add("hidden");
-    $("fileInfo").textContent = f.name + " — " + (f.size / 1048576).toFixed(2) + " MB";
-    v.onloadedmetadata = function () {
-      state.duration = v.duration;
-      $("fileInfo").textContent += " — " + v.videoWidth + "x" + v.videoHeight + " — " + v.duration.toFixed(1) + " s";
-      validate();
-    };
-    validate();
-  });
-
-  $("refreshBtn").addEventListener("click", function () {
-    api("/api/session").then(function (d) { if (d.connected) showConnected(d); }).catch(bridgeDown);
-  });
-
-  $("publishBtn").addEventListener("click", function () {
-    var problems = validate();
-    if (problems.length) { notice($("formWarn"), "warn", esc(problems.join(" "))); return; }
-    var m = mode();
-    var fd = new FormData();
-    fd.append("video", state.file, state.file.name);
-    fd.append("mode", m);
-    fd.append("caption", $("caption").value);
-    if (m === "direct") {
-      fd.append("privacy_level", $("privacy").value);
-      fd.append("allow_comment", $("allowComment").checked ? "1" : "0");
-      fd.append("allow_duet", $("allowDuet").checked ? "1" : "0");
-      fd.append("allow_stitch", $("allowStitch").checked ? "1" : "0");
-      fd.append("brand_organic_toggle", ($("disclose").checked && $("yourBrand").checked) ? "1" : "0");
-      fd.append("brand_content_toggle", ($("disclose").checked && $("brandedContent").checked) ? "1" : "0");
-    }
-    state.posting = true; validate();
-    notice($("formWarn"), "", "");
-    $("statusCard").classList.remove("hidden");
-    $("statusText").textContent = "Uploading video to TikTok…";
-    notice($("statusNote"), "", "");
-    $("statusCard").scrollIntoView({ behavior: "smooth" });
-    api("/api/publish", { method: "POST", body: fd }).then(function (d) {
-      if (!d.ok || !d.publish_id) {
-        state.posting = false; validate();
-        $("statusText").textContent = "Upload failed";
-        notice($("statusNote"), "err", esc(d.error || ("HTTP " + d._http)));
-        return;
-      }
-      $("statusText").textContent = "publish_id: " + d.publish_id + " — status: " + (d.status || "PROCESSING_UPLOAD");
-      poll(d.publish_id, m, 0);
-    }).catch(function (e) { state.posting = false; validate(); bridgeDown(e); });
-  });
-
-  function poll(pid, m, n) {
-    api("/api/status?publish_id=" + encodeURIComponent(pid)).then(function (d) {
-      var st = d.status || "UNKNOWN";
-      $("statusText").textContent = "publish_id: " + pid + " — status: " + st +
-        (d.uploaded_bytes ? " — uploaded " + d.uploaded_bytes + " bytes" : "");
-      if (st === "PUBLISH_COMPLETE" || st === "SEND_TO_USER_INBOX" || st === "FAILED" || n > 60) {
-        state.posting = false; validate();
-        if (st === "PUBLISH_COMPLETE") notice($("statusNote"), "ok", "Published to TikTok. It may take a few minutes for the content to process and be visible on your profile.");
-        else if (st === "SEND_TO_USER_INBOX") notice($("statusNote"), "ok", "Sent to your TikTok inbox as a draft. Open the TikTok app notifications to finish posting it.");
-        else if (st === "FAILED") notice($("statusNote"), "err", "Publishing failed: " + esc(d.fail_reason || "unknown reason"));
-        else notice($("statusNote"), "warn", "Still processing. Check again later.");
-        return;
-      }
-      setTimeout(function () { poll(pid, m, n + 1); }, 3000);
-    }).catch(function (e) { state.posting = false; validate(); bridgeDown(e); });
-  }
-
-  function cleanUrl() {
-    if (window.history && history.replaceState) history.replaceState(null, "", window.location.pathname);
-  }
-
-  function restore() {
-    return api("/api/session").then(function (d) {
-      if (d.connected) showConnected(d);
-      else if (d.error) notice($("banner"), "warn", esc(d.error));
-    });
-  }
-
-  // Boot
-  updateDisclosure(); updateMode();
-  var params = new URLSearchParams(window.location.search);
-  var code = params.get("code");
-  if (params.get("error")) {
-    notice($("banner"), "err", "TikTok authorization was not completed: " + esc(params.get("error_description") || params.get("error")));
-    cleanUrl();
-  }
-  if (code) {
-    notice($("banner"), "info", "Connecting your TikTok account…");
-    api("/api/oauth/exchange", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: code, state: params.get("state") || "" }) })
-      .then(function (d) {
-        cleanUrl();
-        if (d.connected) { notice($("banner"), "ok", "TikTok account connected."); showConnected(d); }
-        else { notice($("banner"), "err", "Could not connect TikTok: " + esc(d.error || ("HTTP " + d._http))); return restore(); }
-      }).catch(bridgeDown);
-  } else {
-    restore().catch(bridgeDown);
+  var p = new URLSearchParams(window.location.search);
+  if (p.get("code") || p.get("error") || p.get("bridge")) {
+    window.location.replace("studio.html" + window.location.search + window.location.hash);
   }
 })();
 </script>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">
+    <img src="/assets/icon.png" width="36" height="36" alt="ClipPulse Studio icon">
+    <span>Clip<span class="pulse">Pulse</span> Studio</span>
+  </a>
+  <nav class="topnav" aria-label="Site">
+    <a href="index.html" aria-current="page">Home</a> <a href="studio.html">Studio</a> <a href="docs.html">Docs</a> <a href="about.html">About</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">Open to every creator</div>
+    <h1><span>ClipPulse</span> Studio</h1>
+    <p class="lead">ClipPulse Studio is a public website and publishing studio for independent creators. Plan a vertical video, write the caption and hashtags, check that the file is ready for TikTok, Reels and Shorts, and keep a draft queue in your browser. When you choose to connect TikTok, you authorize access on TikTok's own screen and nothing is posted without your review and confirmation.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="studio.html">Open the creator studio</a>
+      <a class="btn btn-ghost" href="docs.html">Read the workflow guide</a>
+      <a class="btn btn-ghost" href="about.html">About and contact</a>
+    </div>
+  </section>
+
+  <h2 class="section-title">What you can do here</h2>
+  <div class="features">
+    <article class="card">
+      <h3>Caption and hashtag composer</h3>
+      <p>Write a caption, add hashtags, and see a live character count with a 9:16 preview for TikTok, Reels and Shorts. No account is required.</p>
+    </article>
+    <article class="card">
+      <h3>Export checklist</h3>
+      <p>Check aspect ratio, duration, format and safe areas before a video is uploaded, so the file matches short-form specs.</p>
+    </article>
+    <article class="card">
+      <h3>Draft queue planner</h3>
+      <p>Save planned posts in this browser with localStorage. The queue stays on your device and is not uploaded to a server.</p>
+    </article>
+  </div>
+
+  <h2 class="section-title">How the TikTok connection works</h2>
+  <div class="grid-2">
+    <article class="card">
+      <ol class="steps">
+        <li><strong>Connect TikTok.</strong> The creator signs in with TikTok Login Kit and approves the requested permissions.</li>
+        <li><strong>Review the post.</strong> The studio shows the connected profile and lets the creator set caption, privacy, comments, Duet and Stitch.</li>
+        <li><strong>Publish or save a draft.</strong> Direct Post uses <code>video.publish</code>. Send to Drafts uses <code>video.upload</code> and delivers the video to the TikTok inbox.</li>
+        <li><strong>Confirm explicitly.</strong> Nothing is published unless the creator reviews the settings and confirms.</li>
+      </ol>
+    </article>
+    <article class="card">
+      <h3>Permissions</h3>
+      <p><code>user.info.basic</code> shows the connected display name and avatar.</p>
+      <p><code>video.upload</code> sends a video to the creator's TikTok drafts.</p>
+      <p><code>video.publish</code> publishes directly only after the creator confirms.</p>
+      <p>The publishing connection returns to <a href="https://clippulsestudio.github.io/">https://clippulsestudio.github.io/</a>, which forwards the authorization result to the studio.</p>
+      <p><a href="studio.html#connect">See Connect TikTok in the studio</a></p>
+    </article>
+  </div>
+
+  <h2 class="section-title">Explore the site</h2>
+  <div class="features">
+    <article class="card"><h3><a href="studio.html">Studio</a></h3><p>Use the caption composer, export checklist and draft planner without logging in.</p></article>
+    <article class="card"><h3><a href="docs.html">Documentation</a></h3><p>Workflow, video specs, TikTok API permissions, drafts and FAQ.</p></article>
+    <article class="card"><h3><a href="privacy.html">Privacy Policy</a></h3><p>How ClipPulse Studio handles information from creators who connect TikTok.</p></article>
+    <article class="card"><h3><a href="terms.html">Terms of Service</a></h3><p>The terms for using ClipPulse Studio, including who “we”, “us” and “our” refer to.</p></article>
+    <article class="card"><h3><a href="about.html">About</a></h3><p>ClipPulse Studio is operated by Alejandro Guzmán Hernández in Mexico City.</p></article>
+    <article class="card"><h3><a href="mailto:alejandro-guzman-h123-cnz9p1@mail.grokbot.com">Support</a></h3><p>alejandro-guzman-h123-cnz9p1@mail.grokbot.com</p></article>
+  </div>
+</main>
+<footer class="site">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <img src="/assets/icon.png" width="32" height="32" alt="ClipPulse Studio icon">
+      <span>ClipPulse Studio</span>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="studio.html">Studio</a>
+      <a href="docs.html">Docs</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="mailto:alejandro-guzman-h123-cnz9p1@mail.grokbot.com">Support</a>
+    </nav>
+  </div>
+  <div class="foot-inner" style="margin-top:12px">
+    <div>© 2026 ClipPulse Studio, operated by Alejandro Guzmán Hernández, Mexico City, Mexico. Not affiliated with TikTok.</div>
+  </div>
+</footer>
 </body>
 </html>
